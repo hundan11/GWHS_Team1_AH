@@ -20,10 +20,11 @@ Wheat track of the 5th BioHackathon Germany.
 | `README.md` | Hackathon overview  |
 | `LICENSE` | Repository license |
 | `docs/CONTRIBUTING.md` | Contribution rules, AI policy, liability disclaimer |
-| `examples/` | a Streamlit app and Jupyter notebooks that load Global Wheat data, run HuggingFace models and call the external API; plus a small sample dataset and demo GIFs |
+| `examples/` | a Streamlit app and Jupyter notebooks that load Global Wheat data, run HuggingFace models and call the external API; `stress_test.py`, which pushes a session past its CPU, GPU, network and RAM allocation; plus a small sample dataset and demo GIFs |
 | `project.toml`, `pyproject.toml`, `uv.lock` | Renku session image and Python environment (see Environment) |
-| `.githooks/pre-commit` | Blocks commits that contain secrets, tokens or credential files |
-| `init.d/install-git-hooks.sh` | Runs at Renku session start; links `.githooks/pre-commit` into each repo |
+| `.githooks/pre-commit`, `.githooks/pre-push` | Block commits and pushes that contain secrets, credential files, model weights or files over 5 MiB; checks live in `.githooks/lib/secret-scan.sh` |
+| `.githooks/agent-guard` | Denies or asks before risky agent tool calls; wired into Claude Code (`.claude/settings.json`), Codex (`.codex/hooks.json`) and pi (`.pi/extensions/agent-guard.ts`) |
+| `init.d/install-git-hooks.sh` | Runs at Renku session start; links `pre-commit` and `pre-push` into each repo |
 
 ## Workflow 1: Renku only (default)
 
@@ -65,7 +66,15 @@ it should be available as an envvar via Renku (Session -> Secrets) or on their o
 
 - Follow the [SDSC LLM-assistant guidelines](https://swissdatasciencecenter.github.io/best-practice-documentation/docs/chapters/security/llm-assistant/)
   and `docs/CONTRIBUTING.md`. 
-- **Do not** read, print or commit secrets: API keys, HuggingFace tokens, `.env` files, agent credentials.
+- **Do not** read, print or commit secrets: API keys, HuggingFace tokens, `.env` files, agent credentials. Use *exclusively* the environment variables available to you within the session or mounted into `secrets/`. When in doubt, ask the user.
 - Don't commit or push unless deliberately asked. A human should review every change.
 - Don't add large files to git (images, weights, datasets). 
 - Oblige by the githooks preconfigured in this repository. Never skip them.
+- If `.githooks/agent-guard` blocks or asks about a call, don't work around it (another command, a script,
+  `bash -c`); tell the user what you wanted to do and why.
+- **Do not** read the code of other participants of the Biohackathon. The challenges are designed to be solved independently. 
+- When generating code, prefer using existing libraries and patterns found in the repository.
+- Ensure all new code is compatible with Python 3.12.
+- Document any new dependencies or environment changes in comments, but do not modify `pyproject.toml` or `uv.lock` without explicit permission.
+- If a task requires external API calls, ensure proper error handling and respect rate limits.
+- Do not commit large files (images, weights, datasets) to git. Use the available project-storage mounted within the session.
