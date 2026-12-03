@@ -23,8 +23,8 @@ Wheat track of the 5th BioHackathon Germany.
 | `examples/` | a Streamlit app and Jupyter notebooks that load Global Wheat data, run HuggingFace models and call the external API; `stress_test.py`, which pushes a session past its CPU, GPU, network and RAM allocation; plus a small sample dataset and demo GIFs |
 | `project.toml`, `pyproject.toml`, `uv.lock` | Renku session image and Python environment (see Environment) |
 | `.githooks/pre-commit`, `.githooks/pre-push` | Block commits and pushes that contain secrets, credential files, model weights or files over 5 MiB; checks live in `.githooks/lib/secret-scan.sh` |
-| `.githooks/agent-guard` | Denies or asks before risky agent tool calls; wired into Claude Code (`.claude/settings.json`), Codex (`.codex/hooks.json`) and pi (`.pi/extensions/agent-guard.ts`) |
 | `init.d/install-git-hooks.sh` | Runs at Renku session start; links `pre-commit` and `pre-push` into each repo |
+| `init.d/load-session-secrets.sh` | Runs at Renku session start; exports the optional session secrets `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `COPILOT_GITHUB_TOKEN` and `HF_TOKEN` from `/secrets` as environment variables |
 
 ## Workflow 1: Renku only (default)
 
@@ -44,7 +44,7 @@ The session sits behind Renku's proxy - the session ID. It can be bound to local
 The app then opens at `https://<session host>${RENKU_BASE_URL_PATH%/}/proxy/absolute/8501/`.
 The user may then stop it at will with Ctrl+C.
 
-## Workflow 2: the collaborator's API (optional, external)
+## Workflow 2: the API (optional, external)
 
 - Dr. Hanzhou Wang built a gateway for this event:
   <https://github.com/UTokyo-FieldPhenomics-Lab/gwhs-biohackathon-api-gateway>. Participant docs
@@ -70,8 +70,6 @@ it should be available as an envvar via Renku (Session -> Secrets) or on their o
 - Don't commit or push unless deliberately asked. A human should review every change.
 - Don't add large files to git (images, weights, datasets). 
 - Oblige by the githooks preconfigured in this repository. Never skip them.
-- If `.githooks/agent-guard` blocks or asks about a call, don't work around it (another command, a script,
-  `bash -c`); tell the user what you wanted to do and why.
 - **Do not** read the code of other participants of the Biohackathon. The challenges are designed to be solved independently. 
 - When generating code, prefer using existing libraries and patterns found in the repository.
 - Ensure all new code is compatible with Python 3.12.

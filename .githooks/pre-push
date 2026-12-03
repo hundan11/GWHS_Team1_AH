@@ -1,0 +1,31 @@
+#!/bin/sh
+# This shell script reruns the pre-commit checks on every pushed commit,
+# catching commits that skipped pre-commit (--no-verify, rebase, am).
+
+set -eu
+remote=$1
+zero=$(git hash-object --stdin </dev/null | tr '[:xdigit:]' 0)
+
+# commits not yet on the remote; git passes one line per pushed ref
+commits=$(while read -r _ local_sha _ _; do
+	[ "$local_sha" = "$zero" ] && continue # branch deletion
+	git rev-list "$local_sha" --not --remotes="$remote"
+done)
+[ -n "$commits" ] || exit 0
+
+changes() {
+	printf '%s\n' "$commits" | git -c core.quotePath=false log --stdin --no-walk \
+		-p -U0 --no-color --format= --src-prefix=a/ --dst-prefix=b/
+}
+
+# ACMR = added, copied, modified, renamed
+changed_files() {
+	printf '%s\n' "$commits" | git -c core.quotePath=false log --stdin --no-walk \
+		--name-only --format= --diff-filter=ACMR
+}
+
+action=push
+fix="Remove the secrets from these commits (git rebase -i, git commit --amend).
+Then push again."
+
+. "$(git rev-parse --show-toplevel)/.githooks/lib/secret-scan.sh"
