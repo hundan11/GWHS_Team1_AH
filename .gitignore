@@ -3,3 +3,6 @@ images/
 .venv/
 __pycache__/
 *-checkpoint.*
+api_cache
+api_cache/
+out_*/
