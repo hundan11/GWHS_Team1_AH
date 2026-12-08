@@ -1,5 +1,5 @@
 ## Example setup for the 5th BioHackathon Germany (Dec 7-11)
-
+1206-12-08-test
 This is a test repository serving as a minimal env setup for the Biohackathon
 for the Global Wheat track. It can be cloned to serve the `.toml` with minimal
 dependencies needed for ML work and using AI agents on the cloud collaboration
@@ -49,6 +49,7 @@ The second option is to use the [API prepared by Dr. Hanzhou Wang](https://githu
 
 An example Jupyter notebook showing how data can be pulled using the API can be found in this repository -- `examples/api.ipynb`. 
 
+
 For model inference, API Keys would be needed: distributed to participants before/on December 7th.
 
 ![](https://github.com/MateuszFido/gwcoord-test/blob/main/examples/renku-demo-api.gif)
@@ -66,5 +67,6 @@ Please refer to `docs/CONTRIBUTING.md` for more details.
 - [Global Wheat on HuggingFace](https://huggingface.co/GlobalWheat)  
 - [Global Wheat homepage](https://www.global-wheat.com/)  
 - [5th Biohackathon Germany Track](https://www.denbi.de/de-nbi-events/2137-5th-biohackathon-germany-global-wheat-head-segmentation-gwhs-towards-spikelet-counting-and-fusarium-detection-on-a-smartphone)
+- add wei 1209
 
 write something on Andis repo 1209!!!
