@@ -1,5 +1,5 @@
 ## Example setup for the 5th BioHackathon Germany (Dec 7-11)
-
+1206-12-08-test
 This is a test repository serving as a minimal env setup for the Biohackathon
 for the Global Wheat track. It can be cloned to serve the `.toml` with minimal
 dependencies needed for ML work and using AI agents on the cloud collaboration
