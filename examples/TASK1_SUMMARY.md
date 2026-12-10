@@ -76,5 +76,9 @@ where the tagged ears are almost all of one view. They are options of the script
 | `task1_view_tag_check_sheet.py` | picture sheets of listed ears with the spikelet outlines (keep inside the team) |
 
 Thanks to Wei Guo for the saved image features and the classifier set-up, to Andreas Hund for going through
-the flagged pictures, and to Haozhou Wang for the API. The code was written with an AI coding assistant
-(Claude) and is meant to be read and re-run: see `REPRODUCE_task1.md`.
+the flagged pictures, to Haozhou Wang for the API, and to Kaiyu Guo for sharing the Mask2Former R50 test
+predictions (guide, step 8). Thanks also to Wopke and all of Team 1, to everyone in the Global Wheat track for
+the discussions and feedback, and to the organisers of the 5th BioHackathon Germany.
+
+The code was written with an AI coding assistant (Claude) and is meant to be read and re-run: see
+`REPRODUCE_task1.md`.
