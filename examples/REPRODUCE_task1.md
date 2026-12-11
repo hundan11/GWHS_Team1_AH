@@ -1,7 +1,7 @@
 # Task 1 (frontal vs side view): how to reproduce
 
 Run in a Renku session terminal (2 CPU / 4 GB is enough, no GPU). Steps 1 to 6 take about 12 minutes. Steps 8 to 11 add a few minutes. Step 7 (SAM) is optional.
-Steps 12 to 18 take a few minutes more. A one-page summary of the results is in `TASK1_SUMMARY.md`.
+Steps 12 to 19 take a few minutes more. A one-page summary of the results is in `TASK1_SUMMARY.md`.
 
 ## 1. Get the code
 ```bash
@@ -225,6 +225,26 @@ In the 156 pairs with one picture in the side zone and one in the frontal zone, 
 annotated spikelets (95% interval 1.01 to 1.76; means 19.88 and 18.50, so the frontal view shows 7.0% fewer).
 The names do not say whether the two pictures show the same ear or two ears from one photo.
 Outputs: `out_task1/repeat_photo_pairs.csv` and `repeat_photos_summary.json`.
+
+## 19. Review list and picture sheets for the flagged ears (about 1 min; the sheets need the API key from step 2)
+```bash
+python examples/task1_review_sheets.py --make-list --also 6 1454
+python examples/task1_review_sheets.py
+```
+The first line writes `out_task1/view_tags_to_review.csv` from the table of step 17, for the people who curate the tags:
+9 ears where the tag and the masks clearly disagree, 16 in-between ears where the tag does not fit how the rows sit, the
+rows named with `--also` (here two ears where an earlier check disagreed with the tag) and the 3 ears with no view score.
+The most extreme score comes first within a group, and the last two columns are empty, for the corrections. Expected:
+`30 ears: {1: 9, 2: 16, 3: 2, 4: 3}`. A list that is already there is not overwritten, because it may hold corrections.
+
+The second line draws the ears of the list with their spikelet outlines: one sheet per group and one PDF with all sheets,
+in `out_task1/review_sheets/`. Expected last line: `30 of 30 ears drawn.` The list holds picture names and the sheets
+show dataset pictures: keep both inside the team.
+
+A first look at the sheets (11 December, by a non-specialist; the curators' check is still open): of the 9 clear cases,
+about 4 look like wrong tags, 4 like turned ears between the two views, and in 1 the score is misled because the back row
+shows on both sides of the front row. The 16 in-between ears look like turned ears where either tag can be defended. The
+3 ears with no score show one row only (hardly any side-2 outline): they are frontal views and their tag fits.
 
 ## Notes
 - Steps 5 and 6 use the annotated (ground-truth) masks. Step 8 is the test on a model's masks: one model (Mask2Former R50)
